@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>香港蕭妃(燒灰)同鄉會</title>
+    <style>
+        body {
+            font-family: Calibri, sans-serif;
+            text-align: center;
+            background-color: lavender;   /* 整個頁面背景淺紫色 */
+            color: red;                   /* 頁面文字改成紅色 */
+        }
+        #container { display: flex; justify-content: center; align-items: flex-start; margin-top: 20px; }
+        #drawArea { margin-right: 40px; }
+        #drawn { margin-top: 20px; font-size: 30px; }
+        #history { width: 600px; }
+        #history h3 { text-align: center; font-size: 40px; color: red; }
+        #historyTable { width: 100%; border-collapse: collapse; }
+        #historyTable td {
+            border: 1px solid #fff;       /* 白色邊框 */
+            text-align: center;
+            font-size: 60px;              /* 字體大小 60px */
+            padding: 10px;
+            width: 20%;
+            background-color: red;        /* 格子背景紅色 */
+            color: white;                 /* 字體白色 */
+            font-weight: bold;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 20px;
+            background-color: white;      /* 按鈕白底 */
+            color: red;                   /* 按鈕字體紅色 */
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: lightgray;
+        }
+    </style>
+</head>
+<body>
+    <h1>香港蕭妃(燒灰)同鄉會</h1>
+    <div id="container">
+        <!-- 左邊：抽號碼按鈕 -->
+        <div id="drawArea">
+            <button onclick="drawNumber()">抽號碼</button>
+            <div id="drawn">目前抽出號碼：-</div>
+        </div>
+        <!-- 右邊：歷史紀錄 -->
+        <div id="history">
+            <h3>抽號碼歷史</h3>
+            <table id="historyTable"></table>
+        </div>
+    </div>
+
+    <script>
+        // 產生 1–75 的號碼池
+        let numbers = Array.from({length: 75}, (_, i) => i + 1);
+        let drawnNumbers = [];
+
+        // 抽號碼
+        function drawNumber() {
+            if (numbers.length === 0) {
+                document.getElementById("drawn").textContent = "所有號碼已抽完！";
+                return;
+            }
+            let idx = Math.floor(Math.random() * numbers.length);
+            let num = numbers.splice(idx, 1)[0];
+            drawnNumbers.push(num);
+            document.getElementById("drawn").textContent = "目前抽出號碼：" + num;
+
+            // 更新歷史表格
+            updateHistory();
+        }
+
+        // 更新歷史表格，每列 5 個號碼
+        function updateHistory() {
+            let historyTable = document.getElementById("historyTable");
+            historyTable.innerHTML = ""; // 清空
+
+            for (let i = 0; i < drawnNumbers.length; i += 5) {
+                let row = document.createElement("tr");
+                let group = drawnNumbers.slice(i, i + 5);
+                group.forEach(num => {
+                    let td = document.createElement("td");
+                    td.textContent = num;
+                    row.appendChild(td);
+                });
+                historyTable.appendChild(row);
+            }
+        }
+    </script>
+</body>
+</html>
