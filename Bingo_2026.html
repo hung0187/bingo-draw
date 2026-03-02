@@ -5,11 +5,13 @@
     <title>香港蕭妃(燒灰)同鄉會</title>
     <style>
         body {
-            font-family: Calibri, sans-serif;
-            text-align: center;
-            background-color: lavender;   /* 整個頁面背景淺紫色 */
-            color: red;                   /* 頁面文字改成紅色 */
-        }
+			font-family: Calibri, sans-serif;
+			text-align: center;
+			background-color: lavender;
+			color: red;
+			margin: 0;
+			padding-bottom: 100px;   /* 預留底部空間，避免被按鈕遮住 */
+		}
         #container { display: flex; justify-content: center; align-items: flex-start; margin-top: 20px; }
         #drawArea { margin-right: 40px; }
         #drawn { margin-top: 20px; font-size: 30px; }
@@ -26,19 +28,24 @@
             color: white;                 /* 字體白色 */
             font-weight: bold;
         }
-        button {
-            margin-top: 15px;
-            padding: 15px 35px;
-            font-size: 30px;
-            background-color: white;      /* 按鈕白底 */
-            color: red;                   /* 按鈕字體紅色 */
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-        button:hover {
-            background-color: lightgray;
-        }
+		button {
+			position: fixed;
+			bottom: 20px;
+			left: 50%;
+			transform: translateX(-50%);
+			padding: 15px 35px;
+			font-size: 30px;
+			background-color: white;
+			color: red;
+			border: none;
+			border-radius: 5px;
+			cursor: pointer;
+		}
+
+		button:hover {
+			background-color: lightgray;
+		}
+
     </style>
 </head>
 <body>
@@ -78,20 +85,27 @@
 
         // 更新歷史表格，每列 5 個號碼
         function updateHistory() {
-            let historyTable = document.getElementById("historyTable");
-            historyTable.innerHTML = ""; // 清空
+			let historyTable = document.getElementById("historyTable");
+			historyTable.innerHTML = ""; // 清空
 
-            for (let i = 0; i < drawnNumbers.length; i += 5) {
-                let row = document.createElement("tr");
-                let group = drawnNumbers.slice(i, i + 5);
-                group.forEach(num => {
-                    let td = document.createElement("td");
-                    td.textContent = num;
-                    row.appendChild(td);
-                });
-                historyTable.appendChild(row);
-            }
-        }
+			for (let i = 0; i < drawnNumbers.length; i += 5) {
+				let row = document.createElement("tr");
+				let group = drawnNumbers.slice(i, i + 5);
+				group.forEach(num => {
+					let td = document.createElement("td");
+					td.textContent = num;
+					row.appendChild(td);
+				});
+				historyTable.appendChild(row);
+			}
+
+			// 自動捲到頁面底部
+			window.scrollTo({
+				top: document.body.scrollHeight,
+				behavior: "smooth"
+			});
+		}
+
     </script>
 </body>
 </html>
